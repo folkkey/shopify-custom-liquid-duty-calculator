@@ -1,0 +1,112 @@
+{%- comment -%}
+  ==============================================================================
+  Shopify Custom Liquid — 2026–2027 Product Page Import Duty & Landed Cost Estimator
+  Compatible with: Dawn, Refresh, Sense, Craft, Impulse, Prestige & OS 2.0 themes
+  Cost: $0/mo · Zero third-party JS · Native loading="lazy"
+  Repository: https://github.com/folkkey/shopify-custom-liquid-duty-calculator
+  Widget Hub: https://dutymeter.com/free-duty-widget/
+  ==============================================================================
+
+  QUICK SETUP (Shopify Admin):
+  1. Go to Online Store -> Themes -> Customize -> Default product template.
+  2. In the "Product information" section, click "Add block" -> "Custom Liquid".
+  3. Paste this file (or render it via {% render 'dawn-duty-estimator' %}).
+  4. Adjust the defaults below (origin, fallback destination, category, theme).
+
+  OPTIONAL PRODUCT METAFIELDS (auto-detected if present):
+  - product.metafields.custom.origin_country  (ISO-2, e.g. "CN", "VN", "US", "IT")
+  - product.metafields.custom.duty_category   (e.g. "apparel_knit", "leather_bags")
+{%- endcomment -%}
+
+{%- liquid
+  assign dm_default_origin = origin | default: 'CN'
+  assign dm_default_dest = dest | default: 'US'
+  assign dm_default_incoterm = incoterm | default: 'DDP'
+  assign dm_theme = theme | default: 'light'
+  assign dm_height = height | default: 620
+  assign dm_collapsible = collapsible
+  if dm_collapsible == nil
+    assign dm_collapsible = true
+  endif
+
+  assign dm_origin = product.metafields.custom.origin_country.value | default: dm_default_origin | upcase
+  assign dm_dest = localization.country.iso_code | default: dm_default_dest | upcase
+
+  assign dm_raw_price = product.selected_or_first_available_variant.price | default: product.price | default: 4800
+  assign dm_price = dm_raw_price | divided_by: 100.0 | round: 2
+  assign dm_currency = cart.currency.iso_code | default: shop.currency | default: 'USD' | upcase
+
+  assign dm_category = product.metafields.custom.duty_category.value | default: category
+  if dm_category == blank
+    assign dm_hint = product.type | append: ' ' | append: product.title | append: ' ' | append: product.tags | downcase
+    if dm_hint contains 'leather' and dm_hint contains 'boot' or dm_hint contains 'leather' and dm_hint contains 'shoe'
+      assign dm_category = 'leather_footwear'
+    elsif dm_hint contains 'sneaker' or dm_hint contains 'footwear' or dm_hint contains 'shoe' or dm_hint contains 'boot'
+      assign dm_category = 'sneakers_textile'
+    elsif dm_hint contains 'bag' or dm_hint contains 'tote' or dm_hint contains 'wallet' or dm_hint contains 'backpack'
+      assign dm_category = 'leather_bags'
+    elsif dm_hint contains 'serum' or dm_hint contains 'skincare' or dm_hint contains 'cosmetic' or dm_hint contains 'perfume' or dm_hint contains 'beauty'
+      assign dm_category = 'cosmetics_skincare'
+    elsif dm_hint contains 'watch' or dm_hint contains 'jewelry' or dm_hint contains 'necklace' or dm_hint contains 'ring' or dm_hint contains 'bracelet'
+      assign dm_category = 'watches_jewelry'
+    elsif dm_hint contains 'electronic' or dm_hint contains 'charger' or dm_hint contains 'headphone' or dm_hint contains 'keyboard' or dm_hint contains 'phone'
+      assign dm_category = 'consumer_electronics'
+    elsif dm_hint contains 'hoodie' or dm_hint contains 'sweater' or dm_hint contains 'knit' or dm_hint contains 'tee' or dm_hint contains 't-shirt'
+      assign dm_category = 'apparel_knit'
+    elsif dm_hint contains 'shirt' or dm_hint contains 'dress' or dm_hint contains 'jacket' or dm_hint contains 'pant' or dm_hint contains 'denim'
+      assign dm_category = 'apparel_woven'
+    elsif dm_hint contains 'toy' or dm_hint contains 'puzzle' or dm_hint contains 'game'
+      assign dm_category = 'toys_games'
+    elsif dm_hint contains 'fitness' or dm_hint contains 'camping' or dm_hint contains 'sport' or dm_hint contains 'yoga'
+      assign dm_category = 'sporting_goods'
+    else
+      assign dm_category = 'home_kitchen'
+    endif
+  endif
+
+  assign dm_embed_url = 'https://dutymeter.com/embed/?origin=' | append: dm_origin | append: '&dest=' | append: dm_dest | append: '&category=' | append: dm_category | append: '&price=' | append: dm_price | append: '&currency=' | append: dm_currency | append: '&incoterm=' | append: dm_default_incoterm | append: '&theme=' | append: dm_theme
+-%}
+
+<div class="dm-duty-estimator-wrap" style="margin:1.25rem 0;">
+  {%- if dm_collapsible -%}
+    <details class="dm-duty-accordion" style="border:1px solid rgba(128,128,128,0.22);border-radius:10px;padding:0.75rem 1rem;">
+      <summary style="cursor:pointer;font-weight:600;font-size:0.95rem;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+        <span>Estimate Import Duty, VAT &amp; Landed Cost ({{ dm_dest }})</span>
+        <span aria-hidden="true" style="font-size:0.85rem;opacity:0.75;">+</span>
+      </summary>
+      <div style="margin-top:0.85rem;">
+        <iframe
+          src="{{ dm_embed_url | escape }}"
+          width="100%"
+          height="{{ dm_height }}"
+          style="border:1px solid #e2e8f0;border-radius:10px;display:block;width:100%;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="2026-2027 Import Duty and Landed Cost Estimator"
+        ></iframe>
+        <p style="font-size:12px;margin:8px 0 0;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <span>Non-binding 2026–2027 customs estimate (US Sec 321, EU €3+€2 IOSS, UK, JP).</span>
+          <a href="https://dutymeter.com/free-duty-widget/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">
+            Powered by DutyMeter Free Duty Widget
+          </a>
+        </p>
+      </div>
+    </details>
+  {%- else -%}
+    <iframe
+      src="{{ dm_embed_url | escape }}"
+      width="100%"
+      height="{{ dm_height }}"
+      style="border:1px solid #e2e8f0;border-radius:12px;display:block;width:100%;"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="2026-2027 Import Duty and Landed Cost Estimator"
+    ></iframe>
+    <p style="font-size:12px;margin:8px 0 0;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+      <span>Non-binding 2026–2027 customs estimate (US Sec 321, EU €3+€2 IOSS, UK, JP).</span>
+      <a href="https://dutymeter.com/free-duty-widget/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">
+        Powered by DutyMeter Free Duty Widget
+      </a>
+    </p>
+  {%- endif -%}
+</div>

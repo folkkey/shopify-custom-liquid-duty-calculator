@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shopify Custom Liquid Import Duty Calculator — Dawn / OS 2.0 Snippets</title>
+    <meta
+      name="description"
+      content="Free, zero-bloat Shopify Custom Liquid snippets for Dawn, Refresh, Sense, and Impulse themes to estimate 2026–2027 US Section 321, EU €3+€2 IOSS, UK, and Japan import duties."
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0f766e;
+        --accent-hover: #115e59;
+        --pill-bg: #ecfdf5;
+        --pill-text: #065f46;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 28px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      h1 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.02em; line-height: 1.2; }
+      h2 { margin: 0 0 10px; font-size: 1.25rem; letter-spacing: -0.01em; }
+      h3 { margin: 0 0 8px; font-size: 1rem; }
+      .sub { margin: 0; color: var(--muted); max-width: 68ch; }
+      .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--pill-bg);
+        color: var(--pill-text);
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 15px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+      .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+      select, input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 0.9rem;
+        background: #ffffff;
+        color: var(--text);
+      }
+      textarea {
+        width: 100%;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #0f172a;
+        color: #e2e8f0;
+        line-height: 1.45;
+        resize: vertical;
+      }
+      .steps { padding-left: 20px; margin: 10px 0 0; color: var(--muted); }
+      .steps li { margin-bottom: 8px; }
+      .link-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 12px;
+      }
+      .link-card {
+        display: block;
+        padding: 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #f8fafc;
+        color: var(--text);
+      }
+      .link-card:hover { border-color: var(--accent); text-decoration: none; }
+      .link-card strong { display: block; color: var(--accent); margin-bottom: 4px; font-size: 0.94rem; }
+      .link-card span { font-size: 0.82rem; color: var(--muted); }
+      footer {
+        margin-top: 32px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        font-size: 0.82rem;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .status { font-size: 0.82rem; color: var(--accent); font-weight: 600; margin-left: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>Shopify Custom Liquid Duty Calculator</h1>
+          <p class="sub">
+            Drop-in, zero-bloat Shopify Liquid snippets for <strong>Dawn, Refresh, Sense, and Impulse</strong> themes.
+            Auto-fills <code>{{ product.price }}</code> and <code>{{ cart.currency.iso_code }}</code> into a live 2026–2027 cross-border import duty estimator — <strong>$0/mo, no third-party app scripts</strong>.
+          </p>
+          <div class="pills">
+            <span class="pill">$0/mo · MIT License</span>
+            <span class="pill">OS 2.0 Custom Liquid + Section</span>
+            <span class="pill">US Sec 321 · EU €3+€2 IOSS · UK · JP</span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="https://github.com/folkkey/shopify-custom-liquid-duty-calculator">View on GitHub</a>
+          <a class="btn btn-primary" href="https://dutymeter.com/free-duty-widget/" target="_blank" rel="noopener">Open Full Widget Hub ↗</a>
+        </div>
+      </header>
+
+      <div class="grid">
+        <section class="card" aria-label="Configure Shopify Custom Liquid Snippet">
+          <h2>1. Configure &amp; Copy Shopify Liquid Snippet</h2>
+          <p style="margin:0 0 14px;font-size:0.88rem;color:var(--muted);">
+            Select your default fulfillment corridor and product category. The generated Liquid snippet dynamically injects each product's live price and currency at render time.
+          </p>
+
+          <div class="form-grid">
+            <div>
+              <label for="cfg-origin">Default Origin</label>
+              <select id="cfg-origin">
+                <option value="CN" selected>China (CN)</option>
+                <option value="VN">Vietnam (VN)</option>
+                <option value="US">United States (US)</option>
+                <option value="DE">Germany (DE)</option>
+                <option value="GB">United Kingdom (GB)</option>
+                <option value="JP">Japan (JP)</option>
+                <option value="KR">South Korea (KR)</option>
+                <option value="IN">India (IN)</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfg-dest">Fallback Destination</label>
+              <select id="cfg-dest">
+                <option value="US" selected>United States (US)</option>
+                <option value="DE">Germany (DE · EU)</option>
+                <option value="FR">France (FR · EU)</option>
+                <option value="NL">Netherlands (NL · EU)</option>
+                <option value="GB">United Kingdom (GB)</option>
+                <option value="JP">Japan (JP)</option>
+                <option value="CA">Canada (CA)</option>
+                <option value="AU">Australia (AU)</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfg-cat">Default HS Category</label>
+              <select id="cfg-cat">
+                <option value="apparel_knit" selected>Knitted Apparel (HS 61)</option>
+                <option value="apparel_woven">Woven Apparel (HS 62)</option>
+                <option value="leather_bags">Leather Bags (HS 4202)</option>
+                <option value="sneakers_textile">Sneakers (HS 6404)</option>
+                <option value="cosmetics_skincare">Cosmetics &amp; Skincare (HS 3304)</option>
+                <option value="consumer_electronics">Electronics (HS 85)</option>
+                <option value="watches_jewelry">Watches &amp; Jewelry (HS 71/91)</option>
+                <option value="home_kitchen">Home &amp; Kitchen</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfg-price">Preview Price</label>
+              <input id="cfg-price" type="number" min="1" step="1" value="68" />
+            </div>
+            <div>
+              <label for="cfg-incoterm">Incoterm</label>
+              <select id="cfg-incoterm">
+                <option value="DDP" selected>DDP (Delivered Duty Paid)</option>
+                <option value="IOSS">EU IOSS (&le; &euro;150)</option>
+                <option value="DAP">DAP (Buyer Pays)</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfg-theme">Theme</label>
+              <select id="cfg-theme">
+                <option value="light" selected>Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="liquid-output">Copy-Paste Custom Liquid Block (Dawn / Refresh / Sense / Impulse)</label>
+          <textarea id="liquid-output" rows="10" readonly></textarea>
+          <div style="margin-top:10px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
+            <button id="btn-copy" type="button" class="btn btn-primary">Copy Custom Liquid</button>
+            <a class="btn" href="https://github.com/folkkey/shopify-custom-liquid-duty-calculator/blob/main/snippets/dawn-duty-estimator.liquid">Full Product Snippet</a>
+            <a class="btn" href="https://github.com/folkkey/shopify-custom-liquid-duty-calculator/blob/main/snippets/cart-drawer-duty-notice.liquid">Cart Drawer Snippet</a>
+            <span id="copy-status" class="status" aria-live="polite"></span>
+          </div>
+
+          <h3 style="margin-top:18px;">3-Step Theme Editor Setup</h3>
+          <ol class="steps">
+            <li>Open <strong>Shopify Admin &rarr; Online Store &rarr; Themes &rarr; Customize</strong>.</li>
+            <li>Navigate to <strong>Products &rarr; Default product</strong> and click <strong>Add block &rarr; Custom Liquid</strong>.</li>
+            <li>Paste the snippet above and click <strong>Save</strong>. Zero JavaScript bundles added to your theme.</li>
+          </ol>
+        </section>
+
+        <section class="card" aria-label="Live Interactive Widget Preview">
+          <h2>2. Live Interactive Preview</h2>
+          <p style="margin:0 0 12px;font-size:0.88rem;color:var(--muted);">
+            Live iframe rendered directly from <code>https://dutymeter.com/embed/</code> with your selected parameters:
+          </p>
+          <iframe
+            id="live-preview"
+            src="https://dutymeter.com/embed/?origin=CN&dest=US&category=apparel_knit&price=68&currency=USD&incoterm=DDP&theme=light"
+            width="100%"
+            height="620"
+            style="border:1px solid #e2e8f0;border-radius:12px;display:block;width:100%;"
+            loading="lazy"
+            title="DutyMeter 2026-2027 Landed Cost Calculator Preview"
+          ></iframe>
+        </section>
+      </div>
+
+      <section class="card" aria-label="Cross-Border Shopify Resources">
+        <h2>3. Related 2026–2027 Cross-Border Shopify Tools</h2>
+        <div class="link-grid">
+          <a class="link-card" href="https://dutymeter.com/free-duty-widget/" target="_blank" rel="noopener">
+            <strong>Free Embeddable Duty Widget Hub &rarr;</strong>
+            <span>Generate HTML, WordPress, WooCommerce &amp; Shopify Liquid embeds for any corridor.</span>
+          </a>
+          <a class="link-card" href="https://dutymeter.com/shopify-ddp-calculator/" target="_blank" rel="noopener">
+            <strong>Shopify DDP &amp; Markets Calculator &rarr;</strong>
+            <span>Model DDP pricing across US, EU27 IOSS, UK, Japan, Canada &amp; Australia.</span>
+          </a>
+          <a class="link-card" href="https://dutymeter.com/alternatives/shopify-managed-markets-alternative/" target="_blank" rel="noopener">
+            <strong>Shopify Managed Markets Alternatives &rarr;</strong>
+            <span>Compare 6.5% Managed Markets fees vs. self-managed DDP + IOSS workflows.</span>
+          </a>
+          <a class="link-card" href="https://dutymeter.com/bulk-csv/" target="_blank" rel="noopener">
+            <strong>Bulk Catalog CSV Profit Scanner &rarr;</strong>
+            <span>Audit up to 10,000 Shopify SKUs 100% locally in browser RAM (zero server COGS upload).</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <span>MIT Open Source &middot; <a href="https://github.com/folkkey/shopify-custom-liquid-duty-calculator">folkkey/shopify-custom-liquid-duty-calculator</a></span>
+        <span>Non-binding 2026–2027 customs estimate &middot; Powered by <a href="https://dutymeter.com/free-duty-widget/" target="_blank" rel="noopener">DutyMeter</a></span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var originEl = document.getElementById("cfg-origin");
+        var destEl = document.getElementById("cfg-dest");
+        var catEl = document.getElementById("cfg-cat");
+        var priceEl = document.getElementById("cfg-price");
+        var incoEl = document.getElementById("cfg-incoterm");
+        var themeEl = document.getElementById("cfg-theme");
+        var outEl = document.getElementById("liquid-output");
+        var iframeEl = document.getElementById("live-preview");
+        var copyBtn = document.getElementById("btn-copy");
+        var statusEl = document.getElementById("copy-status");
+
+        function build() {
+          var o = originEl.value;
+          var d = destEl.value;
+          var c = catEl.value;
+          var p = Math.max(1, Number(priceEl.value) || 48);
+          var i = incoEl.value;
+          var t = themeEl.value;
+
+          var previewUrl =
+            "https://dutymeter.com/embed/?origin=" + encodeURIComponent(o) +
+            "&dest=" + encodeURIComponent(d) +
+            "&category=" + encodeURIComponent(c) +
+            "&price=" + encodeURIComponent(p) +
+            "&currency=USD&incoterm=" + encodeURIComponent(i) +
+            "&theme=" + encodeURIComponent(t);
+
+          iframeEl.src = previewUrl;
+
+          var snippet = [
+            "{%- assign dm_price = product.selected_or_first_available_variant.price | default: product.price | default: " + Math.round(p * 100) + " | divided_by: 100.0 | round: 2 -%}",
+            "{%- assign dm_currency = cart.currency.iso_code | default: 'USD' -%}",
+            "{%- assign dm_dest = localization.country.iso_code | default: '" + d + "' -%}",
+            '<div class="dm-duty-estimator-wrap" style="margin:16px 0;">',
+            '  <iframe src="https://dutymeter.com/embed/?origin=' + o + '&dest={{ dm_dest }}&category=' + c + '&price={{ dm_price }}&currency={{ dm_currency }}&incoterm=' + i + '&theme=' + t + '" width="100%" height="620" style="border:1px solid #e2e8f0;border-radius:12px;" loading="lazy" title="2026-2027 Import Duty & Landed Cost Estimator"></iframe>',
+            '  <p style="font-size:12px;margin:6px 0 0;color:#64748b;text-align:right;"><a href="https://dutymeter.com/free-duty-widget/" target="_blank" rel="noopener">Powered by DutyMeter Free Duty Widget</a></p>',
+            "</div>"
+          ].join("\n");
+
+          outEl.value = snippet;
+        }
+
+        [originEl, destEl, catEl, priceEl, incoEl, themeEl].forEach(function (el) {
+          el.addEventListener("input", build);
+          el.addEventListener("change", build);
+        });
+
+        copyBtn.addEventListener("click", function () {
+          outEl.select();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(outEl.value).then(function () {
+              statusEl.textContent = "Copied!";
+              setTimeout(function () { statusEl.textContent = ""; }, 2000);
+            });
+          } else {
+            document.execCommand("copy");
+            statusEl.textContent = "Copied!";
+            setTimeout(function () { statusEl.textContent = ""; }, 2000);
+          }
+        });
+
+        build();
+      })();
+    </script>
+  </body>
+</html>

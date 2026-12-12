@@ -1,0 +1,208 @@
+{%- comment -%}
+  ==============================================================================
+  Shopify OS 2.0 Theme Section — Configurable 2026–2027 Duty & Landed Cost Estimator
+  Drop into sections/duty-estimator-block.liquid to configure Origin, Destination,
+  Category, Incoterm, and Theme directly inside the Shopify Theme Editor.
+  ==============================================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign dm_origin = product.metafields.custom.origin_country.value | default: section.settings.origin_country | default: 'CN' | upcase
+  assign dm_dest = localization.country.iso_code | default: section.settings.default_dest | default: 'US' | upcase
+  assign dm_category = product.metafields.custom.duty_category.value | default: section.settings.default_category | default: 'apparel_knit'
+  assign dm_incoterm = section.settings.incoterm | default: 'DDP'
+  assign dm_theme = section.settings.color_theme | default: 'light'
+  assign dm_height = section.settings.iframe_height | default: 620
+
+  if product != blank
+    assign dm_price = product.selected_or_first_available_variant.price | default: product.price | divided_by: 100.0 | round: 2
+  else
+    assign dm_price = section.settings.fallback_price | default: 48
+  endif
+  assign dm_currency = cart.currency.iso_code | default: shop.currency | default: 'USD' | upcase
+
+  assign dm_embed_url = 'https://dutymeter.com/embed/?origin=' | append: dm_origin | append: '&dest=' | append: dm_dest | append: '&category=' | append: dm_category | append: '&price=' | append: dm_price | append: '&currency=' | append: dm_currency | append: '&incoterm=' | append: dm_incoterm | append: '&theme=' | append: dm_theme
+-%}
+
+<section class="page-width" style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;">
+  {%- if section.settings.heading != blank -%}
+    <h2 style="margin:0 0 8px;font-size:1.35rem;">{{ section.settings.heading | escape }}</h2>
+  {%- endif -%}
+  {%- if section.settings.subheading != blank -%}
+    <p style="margin:0 0 14px;opacity:0.8;font-size:0.95rem;">{{ section.settings.subheading | escape }}</p>
+  {%- endif -%}
+
+  {%- if section.settings.collapsible -%}
+    <details style="border:1px solid rgba(128,128,128,0.22);border-radius:10px;padding:0.85rem 1rem;">
+      <summary style="cursor:pointer;font-weight:600;">{{ section.settings.toggle_label | default: 'Estimate Import Duty & VAT' | escape }}</summary>
+      <div style="margin-top:0.85rem;">
+        <iframe
+          src="{{ dm_embed_url | escape }}"
+          width="100%"
+          height="{{ dm_height }}"
+          style="border:1px solid #e2e8f0;border-radius:10px;display:block;width:100%;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="DutyMeter 2026-2027 Landed Cost Calculator"
+        ></iframe>
+      </div>
+    </details>
+  {%- else -%}
+    <iframe
+      src="{{ dm_embed_url | escape }}"
+      width="100%"
+      height="{{ dm_height }}"
+      style="border:1px solid #e2e8f0;border-radius:12px;display:block;width:100%;"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="DutyMeter 2026-2027 Landed Cost Calculator"
+    ></iframe>
+  {%- endif -%}
+
+  <p style="font-size:12px;margin:8px 0 0;color:#64748b;text-align:right;">
+    Non-binding 2026–2027 customs estimate &middot;
+    <a href="https://dutymeter.com/free-duty-widget/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">
+      Powered by DutyMeter Free Duty Widget
+    </a>
+  </p>
+</section>
+
+{% schema %}
+{
+  "name": "Duty & Landed Cost",
+  "tag": "div",
+  "class": "section-duty-estimator",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "International Import Duty & Landed Cost Estimator"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Estimate 2026–2027 US, EU IOSS, UK, Japan, Canada & Australia duties before checkout."
+    },
+    {
+      "type": "select",
+      "id": "origin_country",
+      "label": "Default Origin Country",
+      "default": "CN",
+      "options": [
+        { "value": "CN", "label": "China (CN)" },
+        { "value": "VN", "label": "Vietnam (VN)" },
+        { "value": "US", "label": "United States (US)" },
+        { "value": "GB", "label": "United Kingdom (GB)" },
+        { "value": "DE", "label": "Germany (DE)" },
+        { "value": "JP", "label": "Japan (JP)" },
+        { "value": "KR", "label": "South Korea (KR)" },
+        { "value": "IN", "label": "India (IN)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "default_dest",
+      "label": "Fallback Destination",
+      "default": "US",
+      "options": [
+        { "value": "US", "label": "United States (US)" },
+        { "value": "DE", "label": "Germany (DE / EU)" },
+        { "value": "FR", "label": "France (FR / EU)" },
+        { "value": "GB", "label": "United Kingdom (GB)" },
+        { "value": "JP", "label": "Japan (JP)" },
+        { "value": "CA", "label": "Canada (CA)" },
+        { "value": "AU", "label": "Australia (AU)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "default_category",
+      "label": "Default HS Category",
+      "default": "apparel_knit",
+      "options": [
+        { "value": "apparel_knit", "label": "Knitted Apparel (HS 61)" },
+        { "value": "apparel_woven", "label": "Woven Apparel (HS 62)" },
+        { "value": "leather_bags", "label": "Leather Bags & Wallets (HS 4202)" },
+        { "value": "sneakers_textile", "label": "Sneakers & Footwear (HS 6404)" },
+        { "value": "cosmetics_skincare", "label": "Cosmetics & Skincare (HS 3304)" },
+        { "value": "consumer_electronics", "label": "Consumer Electronics (HS 85)" },
+        { "value": "watches_jewelry", "label": "Watches & Jewelry (HS 71/91)" },
+        { "value": "home_kitchen", "label": "Home & Kitchen" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "incoterm",
+      "label": "Default Incoterm",
+      "default": "DDP",
+      "options": [
+        { "value": "DDP", "label": "DDP (Delivered Duty Paid)" },
+        { "value": "IOSS", "label": "EU IOSS (<= 150 EUR)" },
+        { "value": "DAP", "label": "DAP (Buyer Pays on Delivery)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "color_theme",
+      "label": "Widget Color Theme",
+      "default": "light",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "dark", "label": "Dark" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "collapsible",
+      "label": "Render inside collapsible accordion",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "toggle_label",
+      "label": "Accordion Label",
+      "default": "Estimate Import Duty, VAT & Landed Cost"
+    },
+    {
+      "type": "number",
+      "id": "fallback_price",
+      "label": "Fallback Price (for non-product pages)",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "iframe_height",
+      "label": "Iframe Height (px)",
+      "min": 500,
+      "max": 820,
+      "step": 20,
+      "default": 620
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding (px)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding (px)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Duty & Landed Cost Estimator"
+    }
+  ]
+}
+{% endschema %}
