@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0f766e.svg)](https://folkkey.github.io/shopify-custom-liquid-duty-calculator/)
+[![Powered by DutyMeter](https://dutymeter.com/badges/dutymeter-powered.svg)](https://dutymeter.com/)
 
 Drop-in, zero-bloat **Shopify Custom Liquid snippets** and an **Online Store 2.0 Theme Section** for **Dawn, Refresh, Sense, Craft, Impulse, and Prestige** themes.
 
@@ -70,6 +71,9 @@ Both snippets automatically read these metafields and fall back cleanly to store
 - **Shopify DDP & Markets Landed Cost Calculator:** https://dutymeter.com/shopify-ddp-calculator/
 - **Shopify Managed Markets Alternatives (2026 Fee Breakdown):** https://dutymeter.com/alternatives/shopify-managed-markets-alternative/
 - **Bulk Catalog CSV Tariff & Profit Scanner (100% browser RAM, zero COGS upload):** https://dutymeter.com/bulk-csv/
+- **HS Code Product & Chapter Finder (340+ SKUs, 5 Languages):** https://dutymeter.com/hs-code-chapter-finder/
+- **Tariff Repricing & Margin Recovery Calculator (DDP Retail & CPA Math):** https://dutymeter.com/tariff-repricing-margin-calculator/
+- **Global 32-Market De Minimis Thresholds Matrix (2026 Rules):** https://dutymeter.com/de-minimis-thresholds-2026/
 
 > **Disclaimer:** Calculations shown inside the embedded widget are non-binding 2026–2027 estimates for merchant planning and shopper guidance only; final customs assessments are determined by destination customs authorities.
 
