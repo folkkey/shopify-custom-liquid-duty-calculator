@@ -65,12 +65,20 @@ Both snippets automatically read these metafields and fall back cleanly to store
 
 ---
 
-## Related Cross-Border Shopify Tools
+## Related Cross-Border Shopify Tools & CI/CD Action
 
 - **Free Embeddable Duty Widget Hub (HTML / WordPress / Shopify):** https://dutymeter.com/free-duty-widget/
 - **Shopify DDP & Markets Landed Cost Calculator:** https://dutymeter.com/shopify-ddp-calculator/
 - **Shopify Managed Markets Alternatives (2026 Fee Breakdown):** https://dutymeter.com/alternatives/shopify-managed-markets-alternative/
-- **Bulk Catalog CSV Tariff & Profit Scanner (100% browser RAM, zero COGS upload):** https://dutymeter.com/bulk-csv/
+- **Bulk Catalog CSV Tariff & Profit Scanner (`FOUNDER9` — $9.00 Lifetime Founder First-15 Pass, 100% browser RAM, zero COGS upload):** https://dutymeter.com/bulk-csv/ · [Pricing & `FOUNDER9` Pass](https://dutymeter.com/pricing/)
+- **GitHub Action — CI/CD Catalog Tariff & Margin Gate (`dutymeter-tariff-audit-action`):** https://github.com/folkkey/dutymeter-tariff-audit-action
+- **Remote Streamable-HTTP MCP Server (`https://api.novaerp.vn/mcp/dutymeter`):** https://folkkey.github.io/dutymeter-mcp/ · [Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.folkkey/dutymeter-mcp)
+- **Watches & Fine Jewelry Import Duty Calculator (HS 7113 / 9101 / 9102 Luxury Rules):** https://dutymeter.com/watches-jewelry-import-duty-calculator/
+- **Localized Commercial Invoice & Japan Luxury Calculators:**
+  - 🇩🇪 **Handelsrechnung Generator (Zoll & IOSS 2026):** https://dutymeter.com/de/handelsrechnung-generator/
+  - 🇯🇵 **インボイス作成ツール (Commercial Invoice Generator JP):** https://dutymeter.com/ja/commercial-invoice-generator/
+  - 🇯🇵 **スニーカー・革靴 個人輸入 関税計算機 (HS 6403/6404 Quota & 60% Rule):** https://dutymeter.com/ja/sneakers-leather-shoes-import-duty-calculator/
+  - 🇯🇵 **ブランドバッグ・高級時計 関税・消費税計算機:** https://dutymeter.com/ja/brand-bag-watch-import-duty-calculator/
 - **HS Code Product & Chapter Finder (340+ SKUs, 5 Languages):** https://dutymeter.com/hs-code-chapter-finder/
 - **Tariff Repricing & Margin Recovery Calculator (DDP Retail & CPA Math):** https://dutymeter.com/tariff-repricing-margin-calculator/
 - **Global 32-Market De Minimis Thresholds Matrix (2026 Rules):** https://dutymeter.com/de-minimis-thresholds-2026/
