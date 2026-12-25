@@ -50,9 +50,9 @@
 
     <p style="margin:0 0 8px;color:#334155;">
       {%- if dm_dest == 'US' -%}
-        <strong>US 2026 Customs Rule:</strong> Section 321 $800 de minimis exemptions no longer apply to commercial imports; standard MFN/Section 301 tariffs and CBP Merchandise Processing Fee (MPF) may apply on {{ dm_currency }} {{ dm_cart_total }}.
+        <strong>US 2026–2027 Customs Rule:</strong> Section 321 $800 de minimis exemptions no longer apply to commercial imports; standard MFN/Section 301 tariffs and FY2027 CBP Merchandise Processing Fee (MPF: $2.77 informal courier / $7.61 postal / $34.58–$670.86 formal &gt; $2,500) may apply on {{ dm_currency }} {{ dm_cart_total }}.
       {%- elsif is_eu -%}
-        <strong>EU 2026 IOSS &amp; Customs Rule:</strong> Orders &le; &euro;150 are subject to local VAT plus the 2026 EU &euro;3 flat duty per distinct HS item line and &euro;2 Union Handling Fee (UHF) on direct non-EU dispatch.
+        <strong>EU 2026 IOSS &amp; Customs Rule:</strong> Orders &le; &euro;150 are subject to local VAT plus the enacted July 2026 EU &euro;3 flat duty per distinct HS item line and proposed &euro;2 Union Handling Fee (UHF, pending final adoption) on direct non-EU dispatch.
       {%- elsif dm_dest == 'GB' -%}
         <strong>UK Import Rule:</strong> Orders &le; &pound;135 incur 20% UK VAT at checkout; consignments above &pound;135 incur customs duty plus import VAT at the border.
       {%- elsif dm_dest == 'JP' -%}
